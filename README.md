@@ -52,7 +52,7 @@ newest supported Terraform versions.
 Create a new module repository from this template:
 
 ```bash
-gh repo create hansohn/terraform-aws-<name> --template hansohn/terraform-aws-module-template --public --clone
+gh repo create <owner>/terraform-aws-<name> --template hansohn/terraform-aws-module-template --public --clone
 ```
 
 Then update these files for the new module:
@@ -61,14 +61,14 @@ Then update these files for the new module:
 - `variables.tf`, `main.tf`, `outputs.tf`: the module's inputs, resources and outputs
 - `tests/`: `terraform test` cases for the new resources
 - `examples/complete/`: a working example that calls the module
-- `.github/CODEOWNERS`: code owners, if not only `@hansohn`
+- `.github/CODEOWNERS`: code owners for the new repository
 
 > [!IMPORTANT]
 > For a public repository, turn on private vulnerability reporting, which
 > [`SECURITY.md`](https://github.com/hansohn/.github/blob/HEAD/SECURITY.md) refers to:
 >
 > ```bash
-> gh api -X PUT repos/hansohn/<name>/private-vulnerability-reporting
+> gh api -X PUT repos/<owner>/terraform-aws-<name>/private-vulnerability-reporting
 > ```
 <!-- template-only:end -->
 
