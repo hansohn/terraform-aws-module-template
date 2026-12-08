@@ -81,6 +81,9 @@ override.tf.json
 # Include tfplan files to ignore the plan output of command: terraform plan -out=tfplan
 # example: *tfplan*
 
+# Module roots do not commit a provider lock file
+.terraform.lock.hcl
+
 # Ignore CLI configuration files
 .terraformrc
 terraform.rc

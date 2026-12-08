@@ -36,7 +36,32 @@ Please see the sample set of examples below for a better understanding of implem
 - [Complete](examples/complete) - Complete Example
 
 <!-- BEGIN_TF_DOCS -->
+## Requirements
 
+| Name | Version |
+| ---- | ------- |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.0 |
+
+## Providers
+
+| Name | Version |
+| ---- | ------- |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.0 |
+
+## Inputs
+
+| Name | Description | Type | Default | Required |
+| ---- | ----------- | ---- | ------- | :------: |
+| <a name="input_name"></a> [name](#input\_name) | Name used to identify resources created by this module. | `string` | n/a | yes |
+| <a name="input_tags"></a> [tags](#input\_tags) | Tags applied to all resources created by this module. | `map(string)` | `{}` | no |
+
+## Outputs
+
+| Name | Description |
+| ---- | ----------- |
+| <a name="output_partition"></a> [partition](#output\_partition) | AWS partition the module is running in. |
+| <a name="output_tags"></a> [tags](#output\_tags) | Tags applied to resources created by this module. |
 <!-- END_TF_DOCS -->
 
 <!-- MARKDOWN LINKS & IMAGES -->

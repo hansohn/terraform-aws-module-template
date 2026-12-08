@@ -10,6 +10,10 @@ output:
 
 sections:
   show:
+    - requirements
+    - providers
+    - modules
+    - resources
     - inputs
     - outputs
 
@@ -26,7 +30,7 @@ settings:
   hide-empty: true
   html: true
   indent: 2
-  lockfile: true
+  lockfile: false
   required: true
   sensitive: true
   type: true
