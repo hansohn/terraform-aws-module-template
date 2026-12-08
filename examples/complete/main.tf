@@ -8,4 +8,7 @@ provider "aws" {
 
 module "root" {
   source = "../../"
+
+  name = var.name
+  tags = var.tags
 }
