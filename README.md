@@ -10,6 +10,7 @@
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/hansohn/terraform-aws-module-template?style=for-the-badge"></a>
   </p>
   <p>
+    <a href="#quick-start">Quick Start</a> •
     <a href="#usage">Usage</a> •
     <a href="#examples">Examples</a> •
     <a href="#development">Development</a> •
@@ -32,6 +33,45 @@ newest supported Terraform versions.
 - **Version coverage** // CI validates on the pinned tooling image and on the minimum Terraform version
 - **Renovate** // Keeps providers, the tflint plugin, actions and tool pins current
 
+## Prerequisites
+
+- Make
+- Git
+- Either [Docker](https://docs.docker.com/get-docker/), for `make dev`, or these tools installed locally:
+  - [Terraform](https://developer.hashicorp.com/terraform) `>= 1.9`
+  - [tflint](https://github.com/terraform-linters/tflint)
+  - [terraform-docs](https://terraform-docs.io/)
+  - [yamllint](https://yamllint.readthedocs.io/)
+  - [actionlint](https://github.com/rhysd/actionlint)
+  - [zizmor](https://docs.zizmor.sh/)
+  - [trivy](https://trivy.dev/) (optional)
+
+## Quick Start
+
+<!-- template-only:start -->
+Create a new module repository from this template:
+
+```bash
+gh repo create hansohn/terraform-aws-<name> --template hansohn/terraform-aws-module-template --public --clone
+```
+
+Then update these files for the new module:
+
+- `README.md`: name, description, Highlights, and the Usage `source`
+- `variables.tf`, `main.tf`, `outputs.tf`: the module's inputs, resources and outputs
+- `tests/`: `terraform test` cases for the new resources
+- `examples/complete/`: a working example that calls the module
+- `.github/CODEOWNERS`: code owners, if not only `@hansohn`
+
+> [!IMPORTANT]
+> For a public repository, turn on private vulnerability reporting, which
+> [`SECURITY.md`](https://github.com/hansohn/.github/blob/HEAD/SECURITY.md) refers to:
+>
+> ```bash
+> gh api -X PUT repos/hansohn/<name>/private-vulnerability-reporting
+> ```
+<!-- template-only:end -->
+
 ## Usage
 
 ```hcl
@@ -47,11 +87,6 @@ module "example" {
 - [Complete](examples/complete) - Complete Example
 
 ## Development
-
-Requires Docker and Make for the containerized shell, or the tools below installed locally:
-[Terraform](https://developer.hashicorp.com/terraform) `>= 1.9`, [tflint](https://github.com/terraform-linters/tflint),
-[terraform-docs](https://terraform-docs.io/), [trivy](https://trivy.dev/) (optional),
-[yamllint](https://yamllint.readthedocs.io/), [actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://docs.zizmor.sh/).
 
 ```bash
 Available targets:
