@@ -55,7 +55,7 @@ Requires Docker and Make for the containerized shell, or the tools below install
 
 ```bash
 make all             # lint, docs check and test
-make dev             # shell in the hansohn/terraform-aws image
+make dev             # open a Docker shell with all tools preinstalled
 make docs            # regenerate the terraform-docs section below
 make help            # list targets
 make lint            # terraform fmt, tflint, yamllint, actionlint, zizmor
