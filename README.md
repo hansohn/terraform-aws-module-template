@@ -54,13 +54,13 @@ Requires Docker and Make for the containerized shell, or the tools below install
 [yamllint](https://yamllint.readthedocs.io/), [actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://docs.zizmor.sh/).
 
 ```bash
-make help            # list targets
+make all             # lint, docs check and test
 make dev             # shell in the hansohn/terraform-aws image
+make docs            # regenerate the terraform-docs section below
+make help            # list targets
 make lint            # terraform fmt, tflint, yamllint, actionlint, zizmor
 make lint/security   # trivy config scan
-make docs            # regenerate the terraform-docs section below
 make test            # terraform validate and terraform test
-make all             # lint, docs check and test
 ```
 
 > [!TIP]
