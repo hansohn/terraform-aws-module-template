@@ -23,19 +23,22 @@ Before you begin contributing, please:
 
 1. Read the [README.md](../README.md) to understand the project
 2. Check existing [issues](https://github.com/hansohn/terraform-aws-module-template/issues) and [pull requests](https://github.com/hansohn/terraform-aws-module-template/pulls)
-3. Join discussions in [GitHub Discussions](https://github.com/hansohn/terraform-aws-module-template/discussions) if you have questions
+3. Ask questions with a [Support Request](https://github.com/hansohn/terraform-aws-module-template/issues/new?template=support-request.yml)
 
 ## Development Setup
 
 ### Prerequisites
 
-- [Docker](https://docs.docker.com/get-docker/) installed and running
 - [Make](https://www.gnu.org/software/make/) installed
 - [Git](https://git-scm.com/) for version control
-
-All Terraform tooling (`terraform`, `terraform-docs`, `tflint`) ships in the
-[`hansohn/terraform-aws`](https://hub.docker.com/r/hansohn/terraform-aws) image,
-so you do not need to install it locally.
+- One of:
+  - [Docker](https://docs.docker.com/get-docker/) installed and running. The
+    [`hansohn/terraform-aws`](https://hub.docker.com/r/hansohn/terraform-aws) image
+    ships `terraform`, `tflint` and `terraform-docs`, so `make dev` needs nothing else.
+  - The tools installed locally: [Terraform](https://developer.hashicorp.com/terraform) `>= 1.9`,
+    [tflint](https://github.com/terraform-linters/tflint), [terraform-docs](https://terraform-docs.io/),
+    [yamllint](https://yamllint.readthedocs.io/), [actionlint](https://github.com/rhysd/actionlint),
+    [zizmor](https://docs.zizmor.sh/) and, optionally, [trivy](https://trivy.dev/).
 
 ### Local Development
 
@@ -45,17 +48,15 @@ so you do not need to install it locally.
    cd terraform-aws-module-template
    ```
 
-2. **Start a local dev shell** (pulls the tooling image and mounts the repo):
+2. **Optionally, start a dev shell** (pulls the tooling image and mounts the repo):
    ```bash
    make dev
    ```
 
-3. **Inside the container, validate the module:**
+3. **Run the checks** (on the host or inside the dev shell):
    ```bash
-   terraform init --backend=false
-   terraform validate
-   terraform fmt --check
-   tflint
+   make help   # list targets
+   make all    # lint, docs check and tests
    ```
 
 ## How to Contribute
@@ -74,23 +75,19 @@ We welcome various types of contributions:
 
 1. Create a new branch from `main`:
    ```bash
-   git checkout -b feature/your-feature-name
+   git checkout -b <type>/<short-description>   # e.g. feat/add-bucket-policy
    ```
 
 2. Make your changes following our [coding standards](#coding-standards)
 
 3. Test your changes locally:
    ```bash
-   make dev
-   # inside the container:
-   terraform fmt --check
-   terraform validate
-   tflint
+   make all
    ```
 
-4. Commit your changes with clear, descriptive messages:
+4. Commit your changes using [Conventional Commits](https://www.conventionalcommits.org/):
    ```bash
-   git commit -m "Add feature: description of changes"
+   git commit -m "feat: add bucket policy support"
    ```
 
 5. Push to your fork and submit a pull request
@@ -124,33 +121,38 @@ We welcome various types of contributions:
 
 Before submitting a PR, ensure:
 
-1. **Formatting is clean:**
+1. **Linting passes** (`terraform fmt`, tflint, yamllint, actionlint, zizmor):
    ```bash
-   terraform fmt --check
+   make lint
    ```
 
-2. **The module validates against its minimum and maximum supported Terraform versions:**
+2. **Generated docs are up to date:**
    ```bash
-   terraform init --backend=false
-   terraform validate
+   make docs
    ```
 
-3. **Linting passes:**
+3. **The module validates and its tests pass:**
    ```bash
-   tflint
+   make test
    ```
 
-4. **Generated docs are up to date:**
+4. **Optionally, the security scan passes:**
    ```bash
-   terraform-docs markdown table --output-file README.md --output-mode inject .
+   make lint/security
    ```
+
+`make all` runs steps 1-3, using `make docs/check` to verify the docs instead of regenerating them.
 
 ### CI/CD Testing
 
 All pull requests automatically run:
-- Format checks and validation against the min/max supported Terraform versions
-- TFLint with the project ruleset
+- yamllint, actionlint and zizmor on YAML and workflows
+- A trivy scan for Terraform misconfigurations
+- `terraform fmt`, `terraform validate` and tflint on the module and each example
+- `terraform test` on the module
 - A `terraform-docs` output check
+- Validation and tests on the minimum supported Terraform version (`1.9.0`) as well as the version in the tooling image
+- A Conventional Commits check on the PR title
 
 ## Pull Request Process
 
@@ -160,7 +162,7 @@ All pull requests automatically run:
    - Update documentation if needed
 
 2. **PR Title and Description:**
-   - Use clear, descriptive titles
+   - Use a [Conventional Commits](https://www.conventionalcommits.org/) title (e.g. `feat: add bucket policy support`). CI checks it.
    - Follow the PR template structure (what, why, references)
    - Link related issues using `closes #123` or `relates to #456`
 
@@ -211,7 +213,7 @@ By contributing to this project, you agree that your contributions will be licen
 
 ## Questions?
 
-- Open a [Discussion](https://github.com/hansohn/terraform-aws-module-template/discussions)
+- Open a [Support Request](https://github.com/hansohn/terraform-aws-module-template/issues/new?template=support-request.yml)
 - Check existing [Issues](https://github.com/hansohn/terraform-aws-module-template/issues)
 - Review the [README](../README.md)
 
