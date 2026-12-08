@@ -53,8 +53,7 @@ Requires Docker and Make for the containerized shell, or the tools below install
 [terraform-docs](https://terraform-docs.io/), [trivy](https://trivy.dev/) (optional),
 [yamllint](https://yamllint.readthedocs.io/), [actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://docs.zizmor.sh/).
 
-```console
-$ make help
+```bash
 Available targets:
 
   all                                 Run all linters, the docs check and tests
