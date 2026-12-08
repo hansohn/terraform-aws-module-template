@@ -62,8 +62,7 @@ Then update these files for the new module:
 - `variables.tf`, `main.tf`, `outputs.tf`: the module's inputs, resources and outputs
 - `tests/`: `terraform test` cases for the new resources
 - `examples/complete/`: a working example that calls the module
-- `.github/CODEOWNERS`: code owners for the reporting
-> ```
+- `.github/CODEOWNERS`: code owners for the new repository
 <!-- template-only:end -->
 
 ## Usage
