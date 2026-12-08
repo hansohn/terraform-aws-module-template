@@ -53,14 +53,24 @@ Requires Docker and Make for the containerized shell, or the tools below install
 [terraform-docs](https://terraform-docs.io/), [trivy](https://trivy.dev/) (optional),
 [yamllint](https://yamllint.readthedocs.io/), [actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://docs.zizmor.sh/).
 
-```bash
-make all             # lint, docs check and test
-make dev             # open a Docker shell with all tools preinstalled
-make docs            # regenerate the terraform-docs section below
-make help            # list targets
-make lint            # terraform fmt, tflint, yamllint, actionlint, zizmor
-make lint/security   # trivy config scan
-make test            # terraform validate and terraform test
+```console
+$ make help
+Available targets:
+
+  all                                 Run all linters, the docs check and tests
+  clean                               Clean everything
+  dev                                 Open a Docker shell with all tools preinstalled
+  docs                                Generate the terraform-docs section of the README
+  docs/check                          Check that the README terraform-docs section is current
+  help                                Help screen
+  help/all                            Display help for all targets
+  help/short                          This help short screen
+  lint                                Run all linters
+  lint/actions                        Lint and audit GitHub Actions workflows
+  lint/security                       Scan Terraform for misconfigurations
+  lint/terraform                      Check Terraform formatting and run tflint
+  lint/yaml                           Lint YAML files
+  test                                Validate the module and run terraform test
 ```
 
 > [!TIP]

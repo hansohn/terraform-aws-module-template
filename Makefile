@@ -41,7 +41,7 @@ DOCKER_ARGS += --volume $(SSH_AUTH_SOCK_MAGIC_PATH):$(SSH_AUTH_SOCK_MAGIC_PATH)
 endif
 
 
-## Run local dev env
+## Open a Docker shell with all tools preinstalled
 dev: ENTRYPOINT ?= bash
 
 dev:
