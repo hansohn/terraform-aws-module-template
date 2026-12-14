@@ -134,6 +134,7 @@ jobs:
           tflint --chdir="${DIRECTORY}" --config="${GITHUB_WORKSPACE}/.tflint.hcl"
         env:
           DIRECTORY: ${{ matrix.directory }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Test
         if: ${{ !startsWith(matrix.directory, './examples/') }}
