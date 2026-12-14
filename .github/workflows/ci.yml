@@ -106,7 +106,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container:
-      image: hansohn/terraform-aws:1.17.2
+      image: hansohn/terraform-aws:1.17.3
     needs: [locate]
     strategy:
       fail-fast: false
